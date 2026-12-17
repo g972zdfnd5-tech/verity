@@ -195,13 +195,13 @@ def draw_stats(screen, font, lines):
         if type(line) is not str:
             raise TypeError("Надпись статистики должна быть строкой")
     width, height = screen.get_size()
-    panel = pygame.Rect(width // 4, height // 6, width // 2, height * 2 // 3)
+    panel = (width // 4, height // 6, width // 2, height * 2 // 3)
     pygame.draw.rect(screen, BG_COLOR, panel)
     pygame.draw.rect(screen, TEXT_COLOR, panel, 3)
     for i in range(len(lines)):
         line = lines[i]
         screen.blit(font.render(line, True, TEXT_COLOR),
-                    (panel.x + 20, panel.y + 20 + i * 40))
+                    (panel[0] + 20, panel[1] + 20 + i * 40))
 
 
 def advance(session, flip_frames_left, dead_timer):
